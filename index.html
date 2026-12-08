@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>هدية ليك ❣️🎁</title>
+  <title>Birthday Habibi😍❣️ </title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     * {
@@ -13,28 +13,92 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: linear-gradient(160deg, #fdf2f8 0%, #f3e8ff 50%, #eef2ff 100%);
+      background: linear-gradient(-45deg, #fdf2f8, #f3e8ff, #eef2ff, #fce7f3);
+      background-size: 350% 350%;
+      animation: gradientFlow 14s ease infinite;
       display: flex;
       justify-content: center;
       align-items: center;
       padding: 20px;
       color: #27272a;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* عناصر الخلفية العائمة */
+    .bg-particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .particle {
+      position: absolute;
+      bottom: -40px;
+      user-select: none;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.9);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.45;
+      }
+      85% {
+        opacity: 0.35;
+      }
+      100% {
+        transform: translateY(-110vh) translateX(22px) rotate(25deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* تأكد إن المحتوى فوق الخلفية المتحركة */
+    .lock-card,
+    .stage {
+      position: relative;
+      z-index: 1;
     }
 
     /* شاشة القفل بالباسورد */
     .lock-card {
       width: 100%;
       max-width: 390px;
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
       border-radius: 28px;
       padding: 32px 24px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(124, 58, 237, 0.12);
+      box-shadow: 0 20px 50px rgba(124, 58, 237, 0.14);
       animation: popIn 0.45s ease;
+    }
+    .shake {
+      animation: shakeAnim 0.38s ease;
+    }
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      50% { transform: translateX(7px); }
+      75% { transform: translateX(-5px); }
     }
     .bear {
       font-size: 56px;
       margin-bottom: 8px;
+      display: inline-block;
+      animation: gentleBounce 2.8s ease-in-out infinite;
+    }
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
     }
     .lock-title {
       font-size: 24px;
@@ -101,16 +165,18 @@
       animation: popIn 0.5s ease;
     }
     .envelope-box {
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
       border-radius: 28px;
       padding: 40px 24px;
-      box-shadow: 0 20px 50px rgba(124, 58, 237, 0.12);
+      box-shadow: 0 20px 50px rgba(124, 58, 237, 0.14);
       cursor: pointer;
     }
     .envelope-icon {
       font-size: 84px;
       transition: transform 0.3s ease;
       display: inline-block;
+      animation: gentleBounce 2.5s ease-in-out infinite;
     }
     .envelope-box:hover .envelope-icon {
       transform: scale(1.08) rotate(-3deg);
@@ -141,7 +207,8 @@
 
     .paper-card {
       position: relative;
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
       border-radius: 22px;
       padding: 34px 24px 28px;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.07);
@@ -234,6 +301,9 @@
 </head>
 <body>
 
+  <!-- عناصر متحركة هادية في الخلفية -->
+  <div class="bg-particles" id="bgParticles"></div>
+
   <!-- 1. شاشة الباسورد -->
   <div class="lock-card" id="lockScreen">
     <div class="bear">🧸</div>
@@ -302,16 +372,40 @@
       "IMG-20261128-WA0092.jpg"
     ];
 
+    function createBackgroundParticles() {
+      const container = document.getElementById("bgParticles");
+      const icons = ["♡", "✨", "🌸", "💜"];
+      const count = 16;
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("span");
+        el.className = "particle";
+        el.textContent = icons[i % icons.length];
+        el.style.left = Math.random() * 100 + "%";
+        el.style.fontSize = (14 + Math.random() * 12) + "px";
+        el.style.animationDuration = (9 + Math.random() * 8) + "s";
+        el.style.animationDelay = (-Math.random() * 10) + "s";
+        el.style.color = i % 2 === 0 ? "#db2777" : "#7e22ce";
+        container.appendChild(el);
+      }
+    }
+
+    createBackgroundParticles();
+
     function checkPassword() {
       const val = document.getElementById("passwordInput").value.trim().toLowerCase();
       const err = document.getElementById("errorMsg");
+      const card = document.getElementById("lockScreen");
 
       if (CORRECT_PASSWORDS.map(p => p.toLowerCase()).includes(val)) {
         err.textContent = "";
-        document.getElementById("lockScreen").style.display = "none";
+        card.style.display = "none";
         document.getElementById("mainStage").style.display = "block";
       } else {
         err.textContent = "مش مظبوط يا حبيبي.. ركّز في الـ Hint 😉";
+        card.classList.remove("shake");
+        void card.offsetWidth;
+        card.classList.add("shake");
       }
     }
 
