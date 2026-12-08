@@ -1,1 +1,332 @@
-inde
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>هدية ليك 🎁</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(160deg, #fdf2f8 0%, #f3e8ff 50%, #eef2ff 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: #27272a;
+    }
+
+    /* شاشة القفل بالباسورد */
+    .lock-card {
+      width: 100%;
+      max-width: 390px;
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(124, 58, 237, 0.12);
+      animation: popIn 0.45s ease;
+    }
+    .bear {
+      font-size: 56px;
+      margin-bottom: 8px;
+    }
+    .lock-title {
+      font-size: 24px;
+      font-weight: 800;
+      margin: 0 0 6px;
+      color: #18181b;
+    }
+    .lock-sub {
+      font-size: 14px;
+      color: #71717a;
+      margin-bottom: 22px;
+    }
+    .pass-input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 2px solid #e4e4e7;
+      background: #fafafa;
+      font-size: 16px;
+      text-align: center;
+      outline: none;
+      transition: 0.2s;
+      margin-bottom: 14px;
+    }
+    .pass-input:focus {
+      border-color: #c084fc;
+      background: #fff;
+    }
+    .unlock-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(90deg, #f472b6, #a855f7);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(168, 85, 247, 0.28);
+      transition: transform 0.15s ease;
+    }
+    .unlock-btn:active {
+      transform: scale(0.98);
+    }
+    .hint {
+      margin-top: 16px;
+      font-size: 13px;
+      color: #71717a;
+    }
+    .error-msg {
+      color: #e11d48;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 10px;
+      min-height: 20px;
+    }
+
+    /* شاشة الظرف */
+    .stage {
+      display: none;
+      width: 100%;
+      max-width: 520px;
+      text-align: center;
+      animation: popIn 0.5s ease;
+    }
+    .envelope-box {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 40px 24px;
+      box-shadow: 0 20px 50px rgba(124, 58, 237, 0.12);
+      cursor: pointer;
+    }
+    .envelope-icon {
+      font-size: 84px;
+      transition: transform 0.3s ease;
+      display: inline-block;
+    }
+    .envelope-box:hover .envelope-icon {
+      transform: scale(1.08) rotate(-3deg);
+    }
+    .tap-text {
+      margin-top: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #6b21a8;
+    }
+
+    /* محتوى الرسالة والصور */
+    .letter-view {
+      display: none;
+      animation: popIn 0.55s ease;
+    }
+    .to-badge {
+      font-size: 13px;
+      color: #71717a;
+      margin-bottom: 4px;
+    }
+    .recipient-name {
+      font-size: 28px;
+      font-weight: 800;
+      color: #db2777;
+      margin: 0 0 24px;
+    }
+
+    .paper-card {
+      position: relative;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 34px 24px 26px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.07);
+      margin-bottom: 34px;
+    }
+    .tape {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 110px;
+      height: 26px;
+      background: rgba(244, 114, 182, 0.45);
+      border-radius: 4px;
+    }
+    .message-text {
+      font-size: 17px;
+      line-height: 1.9;
+      color: #27272a;
+      white-space: pre-line;
+      margin: 0 0 18px;
+    }
+    .signature {
+      display: inline-block;
+      background: #fdf2f8;
+      color: #be185d;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    /* شبكة الصور المائلة */
+    .gallery-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #4c1d95;
+      margin-bottom: 18px;
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .polaroid {
+      position: relative;
+      background: #ffffff;
+      padding: 10px 10px 16px;
+      border-radius: 14px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+      transition: transform 0.25s ease;
+    }
+    .polaroid:nth-child(odd) {
+      transform: rotate(-2.5deg);
+    }
+    .polaroid:nth-child(even) {
+      transform: rotate(2.5deg);
+    }
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.03);
+      z-index: 2;
+    }
+    .photo-tape {
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 68px;
+      height: 18px;
+      background: rgba(192, 132, 252, 0.42);
+      border-radius: 3px;
+    }
+    .polaroid img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. شاشة الباسورد -->
+  <div class="lock-card" id="lockScreen">
+    <div class="bear">🧸</div>
+    <h1 class="lock-title">استنى استنى! 🔒</h1>
+    <p class="lock-sub">الجواب ده سر.. اكتب الباسوورد</p>
+
+    <input type="text" id="passwordInput" class="pass-input" placeholder="اكتب الباسوورد" />
+    <button class="unlock-btn" onclick="checkPassword()">افتح الجواب ✨</button>
+
+    <div class="error-msg" id="errorMsg"></div>
+    <div class="hint">Hint: اكتب هنا التلميح بتاعك مثلاً تاريخ أول مرة اتقابلنا</div>
+  </div>
+
+  <!-- 2. شاشة الظرف ثم الرسالة والصور -->
+  <div class="stage" id="mainStage">
+    <div class="envelope-box" id="envelopeBox" onclick="openLetter()">
+      <div class="envelope-icon">💌</div>
+      <div class="tap-text">دوس ع الجواب</div>
+    </div>
+
+    <div class="letter-view" id="letterView">
+      <div class="to-badge">✦ جواب مخصوص ليك ✦</div>
+      <h2 class="recipient-name">لـ حبيبي ♡</h2>
+
+      <div class="paper-card">
+        <div class="tape"></div>
+        <p class="message-text">
+كل سنة وأنت طيب يا أغلى إنسان في حياتي، وعقبال سنين كتير حلوة وإحنا سوا.
+وجودك جنبي بيخلي كل يوم أحلى، وربنا يخليك ليا دايماً يا سندي وفرحتي.
+        </p>
+        <div class="signature">أروى</div>
+      </div>
+
+      <div class="gallery-title">ذكرياتنا سوا 📸</div>
+      <div class="photo-grid" id="photoGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    // غيّري الباسوورد هنا (ممكن تحطي أكتر من شكل زي التاريخ أو كلمة)
+    const CORRECT_PASSWORDS = ["2026", "love", "1234"];
+
+    // أسماء الصور المرفوعة في المستودع
+    const PHOTOS = [
+      "IMG-20251218-WA0193.jpg",
+      "IMG-20260320-WA0156.jpg",
+      "Screenshot_20260322_022317_Instagram.jpg",
+      "IMG-20260322-WA0216.jpg",
+      "IMG-20260322-WA0362.jpg",
+      "IMG_20260322_150619_312.jpg",
+      "IMG_20260322_151030_440.jpg",
+      "IMG-20260509-WA0019.jpg",
+      "IMG-20260528-WA0015.jpg",
+      "IMG-20260601-WA0167.jpg",
+      "IMG-20260601-WA0173.jpg",
+      "IMG-20260531-WA0076.jpg",
+      "IMG-20261117-WA0207.jpg",
+      "IMG-20261117-WA0368.jpg",
+      "IMG-20261128-WA0063.jpg",
+      "IMG-20261128-WA0088.jpg",
+      "IMG-20261128-WA0092.jpg"
+    ];
+
+    function checkPassword() {
+      const val = document.getElementById("passwordInput").value.trim().toLowerCase();
+      const err = document.getElementById("errorMsg");
+
+      if (CORRECT_PASSWORDS.map(p => p.toLowerCase()).includes(val)) {
+        err.textContent = "";
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("mainStage").style.display = "block";
+      } else {
+        err.textContent = "مش مظبوط يا بطل.. جرب تاني 😉";
+      }
+    }
+
+    function openLetter() {
+      document.getElementById("envelopeBox").style.display = "none";
+      document.getElementById("letterView").style.display = "block";
+      renderPhotos();
+    }
+
+    function renderPhotos() {
+      const grid = document.getElementById("photoGrid");
+      if (grid.children.length > 0) return;
+
+      PHOTOS.forEach((fileName) => {
+        const card = document.createElement("div");
+        card.className = "polaroid";
+        card.innerHTML = `
+          <div class="photo-tape"></div>
+          <img src="${fileName}" alt="ذكرى" loading="lazy" onerror="this.parentElement.style.display='none'" />
+        `;
+        grid.appendChild(card);
+      });
+    }
+  </script>
+</body>
+</html>
+
