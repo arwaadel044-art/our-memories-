@@ -409,7 +409,36 @@
       }
     }
 
-    function openLetter() {
+    function openLetter() {function openLetter() {
+  document.getElementById("envelopeBox").style.display = "none";
+  document.getElementById("letterView").style.display = "block";
+  renderPhotos();
+
+  const audio = document.getElementById("bgAudio");
+  const btn = document.getElementById("audioBtn");
+  if (audio && btn) {
+    audio.play().then(() => {
+      btn.textContent = "إيقاف الصوت 🔇";
+    }).catch(() => {
+      btn.textContent = "تشغيل الصوت 🎶";
+    });
+  }
+}
+
+function toggleAudio() {
+  const audio = document.getElementById("bgAudio");
+  const btn = document.getElementById("audioBtn");
+  if (!audio || !btn) return;
+  if (audio.paused) {
+    audio.play().then(() => {
+      btn.textContent = "إيقاف الصوت 🔇";
+    }).catch(() => {});
+  } else {
+    audio.pause();
+    btn.textContent = "تشغيل الصوت 🎶";
+  }
+}
+
       document.getElementById("envelopeBox").style.display = "none";
       document.getElementById("letterView").style.display = "block";
       renderPhotos();
